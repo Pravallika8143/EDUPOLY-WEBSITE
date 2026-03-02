@@ -6,10 +6,8 @@ const technologySchema = new mongoose.Schema(
     description: { type: String },
     image: { type: String },
     totalFee: { type: Number, default: 0 },
-   
-},
+  },
   { timestamps: true }
 );
-
 var technologyModel = mongoose.model("technology", technologySchema);
 module.exports=technologyModel;

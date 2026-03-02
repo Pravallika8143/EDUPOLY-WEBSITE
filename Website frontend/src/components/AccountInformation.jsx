@@ -3,7 +3,6 @@ import React from "react";
 export default function AccountInformation() {
   const userData = localStorage.getItem("user");
   const user = userData ? JSON.parse(userData) : null;
-
   if (!user) {
     return (
       <div className="container mt-4">
@@ -14,11 +13,9 @@ export default function AccountInformation() {
       </div>
     );
   }
-
   return (
     <div className="container mt-4">
       <h2 className="mb-3">Account Information</h2>
-
       <div className="card shadow p-4" style={{ borderRadius: "12px" }}>
         <p><b>Name:</b> {user?.username || "Not Available"}</p>
         <p><b>Email:</b> {user?.email || "Not Available"}</p>

@@ -15,4 +15,8 @@ router.post("/register", userAuth, registerUser);
 router.post("/addcourse", userAuth, registerController.addCourse);
 router.get("/user-courses/:id", registerController.getUserCourses);
 router.get("/byUser/:id",registerController.getByUserId);
+router.post("/create",registerController.createRegister);
+router.get("/register/new-count", userAuth, registerController.getNewRegistrations);
+router.put("/register/clear-new", userAuth, registerController.clearNewRegistrations);
+
 module.exports = router;

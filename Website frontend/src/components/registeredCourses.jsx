@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 
-export default function RegisteredCourses() {
+  function RegisteredCourses() {
   const [courses, setCourses] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"));
-
   useEffect(() => {
     if (user?._id) {
       fetch(`http://localhost:3500/api/register/user-courses/${user._id}`)
@@ -15,16 +14,13 @@ export default function RegisteredCourses() {
         .catch(err => console.error("Fetch Error:", err));
     }
   }, [user?._id]);
-
   if (courses.length === 0) {
     return <h3 className="mt-4 text-center">No Registered Courses</h3>;
   }
-
   return (
     <div className="container mt-4">
       <h2 className="mb-4">Registered Courses</h2>
-
-      <table className="table table-bordered">
+      <table className="card show-sm h-100">
         <thead>
           <tr>
             <th>Technology</th>
@@ -45,3 +41,4 @@ export default function RegisteredCourses() {
     </div>
   );
 }
+export default RegisteredCourses;

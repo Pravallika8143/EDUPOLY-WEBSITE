@@ -1,18 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-
 export default function TechnologiesPage() {
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [dbTechnologies, setDbTechnologies] = useState([]);
-
   useEffect(() => {
     fetch("http://localhost:3500/api/technology") 
       .then(res => res.json())
       .then(data => setDbTechnologies(data))
       .catch(err => console.error("Error fetching technologies:", err));
   }, []);
-
-  const allTechnologies = [
+ const allTechnologies = [
       ...dbTechnologies.map(t => ({
       name: t.name || t.title,
       image: t.icon || t.image,
@@ -20,12 +17,10 @@ export default function TechnologiesPage() {
       topics: t.topics || ["Basics", "Core Concepts", "Advanced Features"]
     }))
   ];
-
-  const toggleExpand = index => {
+ const toggleExpand = index => {
     setExpandedIndex(expandedIndex === index ? null : index);
   };
-
-  return (
+ return (
     <div className="container py-5">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h1 className="fw-bold mx-auto">Technologies We Offer</h1>
@@ -33,27 +28,17 @@ export default function TechnologiesPage() {
           <button className="btn btn-success px-4">Register For Courses</button>
         </Link>
       </div>
-
       <div className="row g-4">
         {allTechnologies.map((tech, index) => {
           const isExpanded = expandedIndex === index;
-
           return (
             <div className="col-md-6 col-lg-4" key={index}>
-              <div
-                className="card shadow-sm h-100"
-                style={{ cursor: "pointer" }}
+              <div className="card shadow-sm h-100" style={{ cursor: "pointer" }}
                 onClick={() => toggleExpand(index)}
               >
-                <img
-                  src={tech.image}
-                  alt={tech.name}
+                <img src={tech.image} alt={tech.name}
                   className="card-img-top p-3"
-                  style={{
-                    height: "150px",
-                    objectFit: "contain",
-                    backgroundColor: "#f5f5f5"
-                  }}
+                  style={{ height: "150px", objectFit: "contain", backgroundColor: "#f5f5f5" }}
                 />
                 <div className="card-body text-center">
                   <h5 className="card-title fw-bold">{tech.name}</h5>

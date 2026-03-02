@@ -3,20 +3,7 @@ const router = express.Router();
 const auth = require("../middleware/adminAuth");
 const userAuth = require("../middleware/userAuth");
 
-const {
-  signupUser,
-  loginUser,
-  registerUser,
-  checkUserExists,
-  adminUser,
-  forgotpassword,
-  resetpassword,
-  addCourse,
-  getUserDetails,
-  getProfile,
-  getUserCourses,
-  changePassword,
-} = require("../user/userControllers");
+const {signupUser,loginUser,registerUser,checkUserExists,adminUser,forgotpassword,resetpassword,addCourse,getUserDetails,getProfile,getUserCourses,changePassword, getNotifications, markNotificationRead,} = require("../User/userControllers");
 
 router.post("/signup", signupUser);
 router.post("/login", loginUser);
@@ -30,6 +17,6 @@ router.post("/add-course",addCourse);
 router.get("/details/:id",getUserDetails);
 router.get("/profile",getProfile);
 router.get("/user-courses/:userId", userAuth, getUserCourses);
-
-
+router.get("/notifications", userAuth, getNotifications);
+router.put("/notifications/:id/read", userAuth, markNotificationRead);
 module.exports = router;
